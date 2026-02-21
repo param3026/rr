@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports - Naiman</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'naiman-amber': '#F5A623',
+                        'naiman-amber-dark': '#D4891A',
+                        'naiman-amber-light': '#FEF3DC',
+                        'sidebar-bg': '#0F0F12',
+                        'sidebar-surface': '#1A1A20',
+                        'sidebar-border': '#2A2A35',
+                        'sidebar-text': '#9898A8',
+                        'content-bg': '#F7F7F9',
+                        'card-bg': '#FFFFFF',
+                        'card-border': '#EBEBF0',
+                        'text-primary': '#0F0F12',
+                        'text-secondary': '#6B6B7A',
+                        'text-tertiary': '#A0A0AE',
+
+                        // Status Pills
+                        'status-confirmed': '#16A34A',
+                        'status-pending': '#D97706',
+                        'status-cancelled': '#DC2626',
+                        'status-completed': '#2563EB',
+                        'bg-confirmed': '#F0FDF4',
+                        'bg-pending': '#FFFBEB',
+                        'bg-cancelled': '#FEF2F2',
+                        'bg-completed': '#EFF6FF',
+                        'bg-walkin': '#F5F5F5',
+                        'bg-app': '#F5F0FF',
+                        'text-walkin': '#6B6B7A',
+                        'text-app': '#7C3AED',
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'], },
+                    boxShadow: {
+                        'card': '0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F7F7F9;
+            color: #0F0F12;
+        }
+
+        * {
+            transition: all 0.15s ease;
+        }
+
+        .card {
+            background-color: #FFFFFF;
+            border: 1px solid #EBEBF0;
+            border-radius: 14px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 4px 16px rgba(0, 0, 0, 0.04);
+        }
+
+        .nav-item {
+            color: #9898A8;
+            border-left: 3px solid transparent;
+        }
+
+        .nav-item:hover {
+            background-color: #1A1A20;
+            color: #FFFFFF;
+            border-left-color: #F5A623;
+            padding-left: 20px;
+        }
+
+        .nav-item.active {
+            background-color: #1A1A20;
+            color: #F5A623;
+            border-left-color: #F5A623;
+        }
+
+        .nav-item.active i {
+            color: #F5A623;
+        }
+
+        .btn-secondary {
+            background-color: white;
+            border: 1px solid #EBEBF0;
+            color: #0F0F12;
+            border-radius: 10px;
+            font-weight: 500;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .btn-secondary:hover {
+            background-color: #F7F7F9;
+        }
+
+        .btn-secondary:active {
+            transform: scale(0.98);
+        }
+
+        .data-table th {
+            padding: 14px 16px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #FFFFFF;
+            background-color: #0F0F12;
+            border-bottom: 2px solid #2A2A35;
+        }
+
+        .data-table th:first-child {
+            border-top-left-radius: 12px;
+        }
+
+        .data-table th:last-child {
+            border-top-right-radius: 12px;
+        }
+
+        .data-table td {
+            padding: 16px;
+            font-size: 13px;
+            color: #0F0F12;
+            vertical-align: middle;
+            border-bottom: 1px solid #EBEBF0;
+            height: 52px;
+        }
+
+        .data-table tbody tr {
+            background-color: #FFFFFF;
+        }
+
+        .data-table tbody tr:nth-child(even) {
+            background-color: #F7F7F9;
+        }
+
+        .data-table tbody tr:hover {
+            background-color: #FEF9F0;
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            border-radius: 999px;
+            font-weight: 500;
+            font-size: 11px;
+            padding: 3px 10px;
+            line-height: 1;
+        }
+    </style>
+</head>
+
+<body class="flex h-screen overflow-hidden">
+
+    <!-- Sidebar -->
+    <aside class="w-[220px] bg-sidebar-bg flex flex-col shrink-0 relative overflow-hidden h-full z-20">
+        <div class="h-1 w-full bg-naiman-amber absolute top-0 left-0"></div>
+        <div class="px-6 py-6 mt-1 flex items-center gap-3">
+            <div class="flex items-center justify-center w-8 h-8 rounded bg-sidebar-surface">
+                <span class="text-naiman-amber font-bold text-xl">N</span>
+            </div>
+            <span class="text-white font-semibold tracking-wide text-[16px]">Naiman</span>
+        </div>
+        <nav class="flex-1 mt-4 flex flex-col gap-1 px-3">
+            <a href="dashboard.html"
+                class="nav-item flex items-center gap-3 px-[12px] py-2.5 rounded-lg text-[13px] font-medium group">
+                <i data-lucide="layout-dashboard"
+                    class="w-[18px] h-[18px] text-sidebar-text group-hover:text-white transition-colors"></i> Dashboard
+            </a>
+            <a href="bookings.html"
+                class="nav-item flex items-center gap-3 px-[12px] py-2.5 rounded-lg text-[13px] font-medium group">
+                <i data-lucide="calendar"
+                    class="w-[18px] h-[18px] text-sidebar-text group-hover:text-white transition-colors"></i> Bookings
+            </a>
+            <a href="customers.html"
+                class="nav-item flex items-center gap-3 px-[12px] py-2.5 rounded-lg text-[13px] font-medium group">
+                <i data-lucide="users"
+                    class="w-[18px] h-[18px] text-sidebar-text group-hover:text-white transition-colors"></i> Customers
+            </a>
+            <a href="services.html"
+                class="nav-item flex items-center gap-3 px-[12px] py-2.5 rounded-lg text-[13px] font-medium group">
+                <i data-lucide="scissors"
+                    class="w-[18px] h-[18px] text-sidebar-text group-hover:text-white transition-colors"></i> Manage
+            </a>
+            <a href="reports.html"
+                class="nav-item active flex items-center gap-3 px-[12px] py-2.5 rounded-lg text-[13px] font-medium group">
+                <i data-lucide="bar-chart-2" class="w-[18px] h-[18px]"></i> Reports
+            </a>
+        </nav>
+        <div class="p-4 border-t border-sidebar-border mt-auto">
+            <div class="flex items-center gap-3">
+                <img src="https://ui-avatars.com/api/?name=7ayak&background=F5A623&color=fff"
+                    class="w-9 h-9 rounded-full object-cover" />
+                <div class="flex flex-col">
+                    <span class="text-white text-[13px] font-medium">7ayak</span>
+                    <span class="text-sidebar-text text-[11px]">Salon Owner</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col h-full bg-content-bg relative z-10 overflow-hidden">
+        <header
+            class="h-[56px] bg-white border-b border-card-border flex items-center justify-between px-[28px] shrink-0 sticky top-0 z-20 w-full shadow-sm">
+            <h1 class="text-[20px] font-bold text-text-primary">Reports & Analytics</h1>
+            <div class="flex items-center gap-5">
+                <img src="https://ui-avatars.com/api/?name=7ayak&background=F5A623&color=fff"
+                    class="w-8 h-8 rounded-full border border-card-border cursor-pointer hover:ring-2 ring-naiman-amber ring-offset-2 transition-all" />
+            </div>
+        </header>
+
+        <div class="flex-1 flex flex-col p-[28px] max-w-[1600px] mx-auto w-full overflow-hidden">
+
+            <!-- Top Actions -->
+            <div class="flex justify-between items-center mb-6 shrink-0">
+                <div class="flex items-center bg-white rounded-lg border border-card-border p-1 shadow-sm shrink-0">
+                    <button
+                        class="p-1 px-3 text-text-secondary hover:text-text-primary hover:bg-content-bg rounded transition-colors"><i
+                            data-lucide="chevron-left" class="w-5 h-5"></i></button>
+                    <span class="text-[14px] font-bold text-text-primary mx-3 min-w-[120px] text-center">February
+                        2026</span>
+                    <button
+                        class="p-1 px-3 text-text-secondary hover:text-text-primary hover:bg-content-bg rounded transition-colors"><i
+                            data-lucide="chevron-right" class="w-5 h-5"></i></button>
+                </div>
+
+                <div class="flex gap-3">
+                    <button class="btn-secondary h-[40px] px-4 gap-2 text-[13px]"><i data-lucide="sliders-horizontal"
+                            class="w-4 h-4"></i> Customize Table</button>
+                    <button class="btn-secondary h-[40px] px-4 gap-2 text-[13px]"><i data-lucide="download"
+                            class="w-4 h-4"></i> Export Excel</button>
+                </div>
+            </div>
+
+            <!-- Content Split Container -->
+            <div class="flex gap-6 flex-1 overflow-hidden min-h-0">
+
+                <!-- LEFT: Vertical Stats Panel -->
+                <div class="w-[300px] shrink-0 flex flex-col gap-6 overflow-y-auto pr-1 pb-4">
+
+                    <div class="card p-6 border-l-4 border-l-naiman-amber">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="text-[14px] font-semibold text-text-secondary uppercase tracking-wide">Total
+                                Revenue</span>
+                            <div
+                                class="w-8 h-8 rounded bg-bg-confirmed text-status-confirmed flex items-center justify-center">
+                                <i data-lucide="trending-up" class="w-4 h-4"></i></div>
+                        </div>
+                        <div class="flex items-baseline gap-1.5 mb-2">
+                            <span class="text-[20px] font-bold text-text-secondary">QAR</span>
+                            <span class="text-[40px] font-bold text-text-primary">990</span>
+                        </div>
+                        <span class="text-[13px] font-medium text-status-confirmed flex items-center"><i
+                                data-lucide="arrow-up-right" class="w-[14px] h-[14px] mr-1"></i> 24.5% vs last
+                            month</span>
+
+                        <!-- Mini Chart Placeholder -->
+                        <div class="mt-6 flex items-end gap-1 h-12">
+                            <div class="flex-1 bg-card-border rounded-t hover:bg-naiman-amber transition-colors"
+                                style="height: 30%"></div>
+                            <div class="flex-1 bg-card-border rounded-t hover:bg-naiman-amber transition-colors"
+                                style="height: 50%"></div>
+                            <div class="flex-1 bg-card-border rounded-t hover:bg-naiman-amber transition-colors"
+                                style="height: 40%"></div>
+                            <div class="flex-1 bg-card-border rounded-t hover:bg-naiman-amber transition-colors"
+                                style="height: 80%"></div>
+                            <div class="flex-1 bg-card-border rounded-t hover:bg-naiman-amber transition-colors"
+                                style="height: 60%"></div>
+                            <div class="flex-1 bg-naiman-amber rounded-t" style="height: 100%"></div>
+                        </div>
+                    </div>
+
+                    <div class="card p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="text-[14px] font-semibold text-text-secondary uppercase tracking-wide">Total
+                                Bookings</span>
+                            <i data-lucide="calendar" class="w-5 h-5 text-naiman-amber mt-1"></i>
+                        </div>
+                        <span class="text-[40px] font-bold text-text-primary block mb-2">17</span>
+                        <span class="text-[13px] font-medium text-status-confirmed flex items-center"><i
+                                data-lucide="arrow-up-right" class="w-[14px] h-[14px] mr-1"></i> +4 vs last month</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div
+                            class="card p-5 bg-bg-completed border-status-completed border-opacity-20 flex flex-col justify-center items-center text-center">
+                            <span class="text-[32px] font-bold text-status-completed leading-none mb-1">6</span>
+                            <span class="text-[13px] font-semibold text-[#1E40AF]">Completed</span>
+                        </div>
+
+                        <div
+                            class="card p-5 bg-bg-cancelled border-status-cancelled border-opacity-20 flex flex-col justify-center items-center text-center">
+                            <span class="text-[32px] font-bold text-status-cancelled leading-none mb-1">11</span>
+                            <span class="text-[13px] font-semibold text-[#991B1B]">Cancelled</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- RIGHT: Data Table -->
+                <div class="flex-1 card flex flex-col overflow-hidden min-h-0">
+                    <div class="flex-1 overflow-auto rounded-[13px]">
+                        <table class="w-full text-left border-collapse data-table min-w-[900px]">
+                            <thead class="sticky top-0 z-10 shadow-sm">
+                                <tr>
+                                    <th class="w-12 pl-6">#</th>
+                                    <th>Customer</th>
+                                    <th>Service</th>
+                                    <th>Date & Time</th>
+                                    <th>Specialist</th>
+                                    <th>Channel</th>
+                                    <th>Status</th>
+                                    <th class="text-right pr-6">Price</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-[14px]">
+
+                                <!-- Row 1 -->
+                                <tr>
+                                    <td class="pl-6 text-text-tertiary">001</td>
+                                    <td>
+                                        <div class="flex items-center gap-3">
+                                            <div
+                                                class="w-7 h-7 rounded-full bg-[#1A1A20] text-white flex items-center justify-center font-bold text-[10px] shrink-0">
+                                                JO</div>
+                                            <span class="font-semibold text-text-primary">John</span>
+                                        </div>
+                                    </td>
+                                    <td class="text-text-secondary">Haircut + Beard</td>
+                                    <td class="text-text-secondary">Feb 21, 10:00 AM</td>
+                                    <td class="text-text-secondary">Ahmed</td>
+                                    <td><span class="pill bg-bg-app text-text-app">App</span></td>
+                                    <td><span class="pill bg-bg-completed text-status-completed"><i data-lucide="check"
+                                                class="w-3 h-3 mr-1"></i> Completed</span></td>
+                                    <td class="text-right pr-6 font-bold text-naiman-amber">QAR 50</td>
+                                </tr>
+
+                                <!-- Row 2 -->
+                                <tr>
+                                    <td class="pl-6 text-text-tertiary">002</td>
+                                    <td>
+                                        <div class="flex items-center gap-3">
+                                            <div
+                                                class="w-7 h-7 rounded-full bg-naiman-amber text-[#0F0F12] flex items-center justify-center font-bold text-[10px] shrink-0">
+                                                HA</div>
+                                            <span class="font-semibold text-text-primary">hamza</span>
+                                        </div>
+                                    </td>
+                                    <td class="text-text-secondary">Beard trim</td>
+                                    <td class="text-text-secondary">Feb 21, 11:30 AM</td>
+                                    <td class="text-text-secondary">youssef</td>
+                                    <td><span class="pill bg-bg-walkin text-text-walkin">Walk-in</span></td>
+                                    <td><span class="pill bg-bg-cancelled text-status-cancelled"><i data-lucide="x"
+                                                class="w-3 h-3 mr-1"></i> Cancelled</span></td>
+                                    <td class="text-right pr-6 font-bold text-text-tertiary line-through">QAR 20</td>
+                                </tr>
+
+                                <!-- Row 3 -->
+                                <tr>
+                                    <td class="pl-6 text-text-tertiary">003</td>
+                                    <td>
+                                        <div class="flex items-center gap-3">
+                                            <div
+                                                class="w-7 h-7 rounded-full bg-sidebar-text text-white flex items-center justify-center font-bold text-[10px] shrink-0">
+                                                ME</div>
+                                            <span class="font-semibold text-text-primary">Mohab Elghobary</span>
+                                        </div>
+                                    </td>
+                                    <td class="text-text-secondary">Head Massage</td>
+                                    <td class="text-text-secondary">Feb 18, 02:00 PM</td>
+                                    <td class="text-text-secondary">John</td>
+                                    <td><span class="pill bg-bg-app text-text-app">App</span></td>
+                                    <td><span class="pill bg-bg-completed text-status-completed"><i data-lucide="check"
+                                                class="w-3 h-3 mr-1"></i> Completed</span></td>
+                                    <td class="text-right pr-6 font-bold text-naiman-amber">QAR 250</td>
+                                </tr>
+
+                                <!-- Row 4 -->
+                                <tr>
+                                    <td class="pl-6 text-text-tertiary">004</td>
+                                    <td>
+                                        <div class="flex items-center gap-3">
+                                            <div
+                                                class="w-7 h-7 rounded-full bg-naiman-amber text-[#0F0F12] flex items-center justify-center font-bold text-[10px] shrink-0">
+                                                SE</div>
+                                            <span class="font-semibold text-text-primary">Seif</span>
+                                        </div>
+                                    </td>
+                                    <td class="text-text-secondary">Nails</td>
+                                    <td class="text-text-secondary">Feb 15, 09:00 AM</td>
+                                    <td class="text-text-secondary">youssef</td>
+                                    <td><span class="pill bg-bg-app text-text-app">App</span></td>
+                                    <td><span class="pill bg-bg-cancelled text-status-cancelled"><i data-lucide="x"
+                                                class="w-3 h-3 mr-1"></i> Cancelled</span></td>
+                                    <td class="text-right pr-6 font-bold text-text-tertiary line-through">QAR 200</td>
+                                </tr>
+
+                                <!-- Row 5 -->
+                                <tr>
+                                    <td class="pl-6 text-text-tertiary">005</td>
+                                    <td>
+                                        <div class="flex items-center gap-3">
+                                            <div
+                                                class="w-7 h-7 rounded-full bg-[#1A1A20] text-white flex items-center justify-center font-bold text-[10px] shrink-0">
+                                                AN</div>
+                                            <span class="font-semibold text-text-primary">anwar</span>
+                                        </div>
+                                    </td>
+                                    <td class="text-text-secondary">Body Massage</td>
+                                    <td class="text-text-secondary">Feb 14, 11:00 AM</td>
+                                    <td class="text-text-secondary">Ahmed</td>
+                                    <td><span class="pill bg-bg-walkin text-text-walkin">Walk-in</span></td>
+                                    <td><span class="pill bg-bg-completed text-status-completed"><i data-lucide="check"
+                                                class="w-3 h-3 mr-1"></i> Completed</span></td>
+                                    <td class="text-right pr-6 font-bold text-naiman-amber">QAR 1000</td>
+                                </tr>
+
+                                <!-- Row 6 -->
+                                <tr>
+                                    <td class="pl-6 text-text-tertiary">006</td>
+                                    <td>
+                                        <div class="flex items-center gap-3">
+                                            <div
+                                                class="w-7 h-7 rounded-full bg-naiman-amber text-[#0F0F12] flex items-center justify-center font-bold text-[10px] shrink-0">
+                                                AH</div>
+                                            <span class="font-semibold text-text-primary">Ahmed</span>
+                                        </div>
+                                    </td>
+                                    <td class="text-text-secondary">Haircut + Beard</td>
+                                    <td class="text-text-secondary">Feb 10, 04:30 PM</td>
+                                    <td class="text-text-secondary">John</td>
+                                    <td><span class="pill bg-bg-app text-text-app">App</span></td>
+                                    <td><span class="pill bg-bg-completed text-status-completed"><i data-lucide="check"
+                                                class="w-3 h-3 mr-1"></i> Completed</span></td>
+                                    <td class="text-right pr-6 font-bold text-naiman-amber">QAR 50</td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div
+                        class="bg-content-bg/50 border-t border-card-border p-4 flex justify-between items-center text-[13px]">
+                        <span class="text-text-secondary font-medium">Showing 6 of 17 bookings</span>
+                        <div class="flex gap-1">
+                            <button
+                                class="w-8 h-8 flex items-center justify-center rounded-md border border-card-border bg-white text-text-secondary opacity-50 cursor-not-allowed"><i
+                                    data-lucide="chevron-left" class="w-4 h-4"></i></button>
+                            <button
+                                class="w-8 h-8 flex items-center justify-center rounded-md bg-naiman-amber text-[#0F0F12] font-semibold">1</button>
+                            <button
+                                class="w-8 h-8 flex items-center justify-center rounded-md border border-card-border bg-white text-text-primary hover:bg-content-bg transition-colors font-semibold">2</button>
+                            <button
+                                class="w-8 h-8 flex items-center justify-center rounded-md border border-card-border bg-white text-text-primary hover:bg-content-bg transition-colors font-semibold">3</button>
+                            <button
+                                class="w-8 h-8 flex items-center justify-center rounded-md border border-card-border bg-white text-text-primary hover:bg-content-bg transition-colors"><i
+                                    data-lucide="chevron-right" class="w-4 h-4"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookings - Naiman</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'naiman-amber': '#F5A623',
+                        'naiman-amber-dark': '#D4891A',
+                        'naiman-amber-light': '#FEF3DC',
+                        'brand-glow': 'rgba(245, 166, 35, 0.15)',
+                        'sidebar-bg': '#0F0F12',
+                        'sidebar-surface': '#1A1A20',
+                        'sidebar-border': '#2A2A35',
+                        'sidebar-text': '#9898A8',
+                        'sidebar-active': '#FFFFFF',
+                        'content-bg': '#F7F7F9',
+                        'card-bg': '#FFFFFF',
+                        'card-border': '#EBEBF0',
+                        'text-primary': '#0F0F12',
+                        'text-secondary': '#6B6B7A',
+                        'text-tertiary': '#A0A0AE',
+                        'status-confirmed': '#16A34A',
+                        'status-pending': '#D97706',
+                        'status-cancelled': '#DC2626',
+                        'status-completed': '#2563EB',
+                        'bg-confirmed': '#F0FDF4',
+                        'bg-pending': '#FFFBEB',
+                        'bg-cancelled': '#FEF2F2',
+                        'bg-completed': '#EFF6FF',
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'], }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F7F7F9;
+            color: #0F0F12;
+        }
+
+        * {
+            transition: all 0.15s ease;
+        }
+
+        .card {
+            background-color: #FFFFFF;
+            border: 1px solid #EBEBF0;
+            border-radius: 14px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 4px 16px rgba(0, 0, 0, 0.04);
+        }
+
+        .card:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.10);
+        }
+
+        .nav-item {
+            color: #9898A8;
+            border-left: 3px solid transparent;
+        }
+
+        .nav-item:hover {
+            background-color: #1A1A20;
+            color: #FFFFFF;
+            border-left-color: #F5A623;
+            padding-left: 20px;
+        }
+
+        .nav-item.active {
+            background-color: #1A1A20;
+            color: #F5A623;
+            border-left-color: #F5A623;
+        }
+
+        .nav-item.active i {
+            color: #F5A623;
+        }
+
+        .btn-primary {
+            background-color: #F5A623;
+            color: #0F0F12;
+            border-radius: 10px;
+            font-weight: 500;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .btn-primary:hover {
+            background-color: #D4891A;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .current-time-indicator {
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.7;
+            }
+        }
+
+        /* Hide scrollbar on grid optionally */
+        .grid-scroller::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .grid-scroller::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .grid-scroller::-webkit-scrollbar-thumb {
+            background: #EBEBF0;
+            border-radius: 10px;
+        }
+
+        .grid-scroller::-webkit-scrollbar-thumb:hover {
+            background: #A0A0AE;
+        }
+    </style>
+</head>
+
+<body class="flex h-screen overflow-hidden">
+
+    <!-- Sidebar -->
+    <aside class="w-[220px] bg-sidebar-bg flex flex-col shrink-0 relative overflow-hidden h-full z-20">
+        <div class="h-1 w-full bg-naiman-amber absolute top-0 left-0"></div>
+        <div class="px-6 py-6 mt-1 flex items-center gap-3">
+            <div class="flex items-center justify-center w-8 h-8 rounded bg-sidebar-surface">
+                <span class="text-naiman-amber font-bold text-xl">N</span>
+            </div>
+            <span class="text-white font-semibold tracking-wide text-[16px]">Naiman</span>
+        </div>
+        <nav class="flex-1 mt-4 flex flex-col gap-1 px-3">
+            <a href="dashboard.html"
+                class="nav-item flex items-center gap-3 px-[12px] py-2.5 rounded-lg text-[13px] font-medium group">
+                <i data-lucide="layout-dashboard"
+                    class="w-[18px] h-[18px] text-sidebar-text group-hover:text-white transition-colors"></i> Dashboard
+            </a>
+            <a href="bookings.html"
+                class="nav-item active flex items-center gap-3 px-[12px] py-2.5 rounded-lg text-[13px] font-medium group">
+                <i data-lucide="calendar" class="w-[18px] h-[18px]"></i> Bookings
+            </a>
+            <a href="customers.html"
+                class="nav-item flex items-center gap-3 px-[12px] py-2.5 rounded-lg text-[13px] font-medium group">
+                <i data-lucide="users"
+                    class="w-[18px] h-[18px] text-sidebar-text group-hover:text-white transition-colors"></i> Customers
+            </a>
+            <a href="services.html"
+                class="nav-item flex items-center gap-3 px-[12px] py-2.5 rounded-lg text-[13px] font-medium group">
+                <i data-lucide="scissors"
+                    class="w-[18px] h-[18px] text-sidebar-text group-hover:text-white transition-colors"></i> Manage
+            </a>
+            <a href="reports.html"
+                class="nav-item flex items-center gap-3 px-[12px] py-2.5 rounded-lg text-[13px] font-medium group">
+                <i data-lucide="bar-chart-2"
+                    class="w-[18px] h-[18px] text-sidebar-text group-hover:text-white transition-colors"></i> Reports
+            </a>
+        </nav>
+        <div class="p-4 border-t border-sidebar-border mt-auto">
+            <div class="flex items-center gap-3">
+                <img src="https://ui-avatars.com/api/?name=7ayak&background=F5A623&color=fff"
+                    class="w-9 h-9 rounded-full object-cover" />
+                <div class="flex flex-col">
+                    <span class="text-white text-[13px] font-medium">7ayak</span>
+                    <span class="text-sidebar-text text-[11px]">Salon Owner</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col h-full bg-content-bg relative z-10">
+        <header
+            class="h-[56px] bg-white border-b border-card-border flex items-center justify-between px-[28px] shrink-0 sticky top-0 z-20 w-full shadow-sm">
+            <h1 class="text-[20px] font-bold text-text-primary">Calendar</h1>
+            <div class="flex items-center gap-5">
+                <button class="text-text-tertiary hover:text-text-primary transition-colors"><i data-lucide="search"
+                        class="w-[20px] h-[20px]"></i></button>
+                <button class="text-text-tertiary hover:text-text-primary relative transition-colors">
+                    <i data-lucide="bell" class="w-[20px] h-[20px]"></i>
+                    <span
+                        class="absolute top-0 right-0 w-2 h-2 bg-naiman-amber rounded-full border-2 border-white"></span>
+                </button>
+                <div class="h-6 w-[1px] bg-card-border mx-1"></div>
+                <img src="https://ui-avatars.com/api/?name=7ayak&background=F5A623&color=fff"
+                    class="w-8 h-8 rounded-full border border-card-border cursor-pointer hover:ring-2 ring-naiman-amber ring-offset-2 transition-all" />
+            </div>
+        </header>
+
+        <div class="flex-1 flex flex-col p-[28px] overflow-hidden max-w-7xl mx-auto w-full">
+            <!-- Header Bar -->
+            <div class="flex justify-between items-center mb-6 shrink-0">
+                <div class="flex items-center gap-6">
+                    <h1 class="text-[32px] font-bold text-text-primary tracking-tight">Saturday, February 21</h1>
+                    <div class="flex bg-white rounded-lg border border-card-border p-1 shadow-sm items-center">
+                        <button
+                            class="p-1 px-2 text-text-secondary hover:text-text-primary hover:bg-content-bg rounded transition-colors"><i
+                                data-lucide="chevron-left" class="w-5 h-5"></i></button>
+                        <button
+                            class="px-4 py-1.5 bg-naiman-amber/20 text-naiman-amber-dark rounded-md font-bold text-[13px] mx-1 border border-naiman-amber/30">Today</button>
+                        <button
+                            class="p-1 px-2 text-text-secondary hover:text-text-primary hover:bg-content-bg rounded transition-colors"><i
+                                data-lucide="chevron-right" class="w-5 h-5"></i></button>
+                    </div>
+                    <span class="text-[13px] font-medium text-text-secondary ml-2 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-status-confirmed block"></span> 3 staff active &middot; 4
+                        bookings
+                    </span>
+                </div>
+                <button class="btn-primary gap-2 h-[44px] px-6 rounded-full text-[14px] shadow-sm"><i data-lucide="plus"
+                        class="w-[18px] h-[18px]"></i> New Booking</button>
+            </div>
+
+            <!-- Calendar Main Container -->
+            <div class="flex-1 flex flex-col bg-white border border-card-border rounded-xl shadow-card overflow-hidden">
+
+                <!-- Staff Header Row -->
+                <div class="flex border-b border-card-border bg-white sticky top-0 z-10 shadow-sm shrink-0">
+                    <div class="w-[80px] shrink-0 border-r border-card-border bg-content-bg/50"></div>
+
+                    <!-- Staff 1 -->
+                    <div
+                        class="flex-1 min-w-[200px] border-r border-card-border py-4 flex flex-col items-center justify-center relative hover:bg-content-bg transition-colors">
+                        <div class="relative">
+                            <img src="https://ui-avatars.com/api/?name=youssef&background=EBEBF0&color=0F0F12"
+                                class="w-12 h-12 rounded-full border-[3px] border-white shadow-sm ring-1 ring-card-border" />
+                            <span
+                                class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-status-confirmed rounded-full border-2 border-white"></span>
+                        </div>
+                        <span class="text-[14px] font-bold text-text-primary mt-3">youssef</span>
+                        <span class="text-[11px] text-text-secondary font-medium">Barber</span>
+                    </div>
+
+                    <!-- Staff 2 -->
+                    <div
+                        class="flex-1 min-w-[200px] border-r border-card-border py-4 flex flex-col items-center justify-center relative hover:bg-content-bg transition-colors">
+                        <div class="relative">
+                            <img src="https://ui-avatars.com/api/?name=Ahmed&background=EBEBF0&color=0F0F12"
+                                class="w-12 h-12 rounded-full border-[3px] border-white shadow-sm ring-1 ring-card-border" />
+                            <span
+                                class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-status-confirmed rounded-full border-2 border-white"></span>
+                        </div>
+                        <span class="text-[14px] font-bold text-text-primary mt-3">Ahmed</span>
+                        <span class="text-[11px] text-text-secondary font-medium">Senior Stylist</span>
+                    </div>
+
+                    <!-- Staff 3 -->
+                    <div
+                        class="flex-1 min-w-[200px] py-4 flex flex-col items-center justify-center relative hover:bg-content-bg transition-colors">
+                        <div class="relative">
+                            <img src="https://ui-avatars.com/api/?name=John&background=EBEBF0&color=0F0F12"
+                                class="w-12 h-12 rounded-full border-[3px] border-white shadow-sm ring-1 ring-card-border opacity-70" />
+                            <span
+                                class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-status-cancelled rounded-full border-2 border-white"></span>
+                        </div>
+                        <span class="text-[14px] font-bold text-text-primary mt-3 opacity-70">John</span>
+                        <span class="text-[11px] text-text-secondary font-medium opacity-70">Unavailable</span>
+                    </div>
+                </div>
+
+                <!-- Grid Body -->
+                <div class="flex-1 overflow-y-auto grid-scroller relative bg-content-bg">
+
+                    <div class="flex relative min-h-[1440px]"> <!-- 12 hours from 09:00 to 21:00 * 120px = 1440px -->
+                        <!-- Time Labels Column -->
+                        <div class="w-[80px] shrink-0 border-r border-card-border bg-white z-0 flex flex-col relative">
+                            <div class="h-[60px]"></div> <!-- Offset padding -->
+                            <div class="h-[120px] relative"><span
+                                    class="absolute -top-3 right-3 text-[11px] font-medium text-text-tertiary">09:00
+                                    AM</span></div>
+                            <div class="h-[120px] relative"><span
+                                    class="absolute -top-3 right-3 text-[11px] font-medium text-text-tertiary">10:00
+                                    AM</span></div>
+                            <div class="h-[120px] relative"><span
+                                    class="absolute -top-3 right-3 text-[11px] font-medium text-text-tertiary">11:00
+                                    AM</span></div>
+                            <div class="h-[120px] relative"><span
+                                    class="absolute -top-3 right-3 text-[11px] font-medium text-text-tertiary">12:00
+                                    PM</span></div>
+                            <div class="h-[120px] relative"><span
+                                    class="absolute -top-3 right-3 text-[11px] font-medium text-text-tertiary">01:00
+                                    PM</span></div>
+                            <div class="h-[120px] relative"><span
+                                    class="absolute -top-3 right-3 text-[11px] font-medium text-text-tertiary">02:00
+                                    PM</span></div>
+                            <div class="h-[120px] relative"><span
+                                    class="absolute -top-3 right-3 text-[11px] font-medium text-text-tertiary">03:00
+                                    PM</span></div>
+                            <div class="h-[120px] relative"><span
+                                    class="absolute -top-3 right-3 text-[11px] font-medium text-text-tertiary">04:00
+                                    PM</span></div>
+                            <div class="h-[120px] relative"><span
+                                    class="absolute -top-3 right-3 text-[11px] font-medium text-text-tertiary">05:00
+                                    PM</span></div>
+                            <div class="h-[120px] relative"><span
+                                    class="absolute -top-3 right-3 text-[11px] font-medium text-text-tertiary">06:00
+                                    PM</span></div>
+                        </div>
+
+                        <!-- Main Grid Background Lines -->
+                        <div
+                            class="flex-1 absolute inset-0 left-[80px] flex flex-col pointer-events-none overflow-hidden z-0">
+                            <div
+                                class="h-[60px] border-b border-card-border border-solid bg-white hover:bg-[#FEF3DC]/50 pointer-events-auto cursor-pointer transition-colors">
+                            </div> <!-- 08:30 -->
+                            <div
+                                class="h-[60px] border-b border-card-border border-dotted bg-content-bg hover:bg-[#FEF3DC]/50 pointer-events-auto cursor-pointer transition-colors">
+                            </div> <!-- 09:00 -->
+                            <div
+                                class="h-[60px] border-b border-card-border border-solid bg-white hover:bg-[#FEF3DC]/50 pointer-events-auto cursor-pointer transition-colors">
+                            </div> <!-- 09:30 -->
+                            <div
+                                class="h-[60px] border-b border-card-border border-dotted bg-content-bg hover:bg-[#FEF3DC]/50 pointer-events-auto cursor-pointer transition-colors">
+                            </div> <!-- 10:00 -->
+                            <div
+                                class="h-[60px] border-b border-card-border border-solid bg-white hover:bg-[#FEF3DC]/50 pointer-events-auto cursor-pointer transition-colors">
+                            </div> <!-- 10:30 -->
+                            <div
+                                class="h-[60px] border-b border-card-border border-dotted bg-content-bg hover:bg-[#FEF3DC]/50 pointer-events-auto cursor-pointer transition-colors">
+                            </div> <!-- 11:00 -->
+                            <div
+                                class="h-[60px] border-b border-card-border border-solid bg-white hover:bg-[#FEF3DC]/50 pointer-events-auto cursor-pointer transition-colors">
+                            </div> <!-- 11:30 -->
+                            <div
+                                class="h-[60px] border-b border-card-border border-dotted bg-content-bg hover:bg-[#FEF3DC]/50 pointer-events-auto cursor-pointer transition-colors">
+                            </div> <!-- 12:00 -->
+                            <div
+                                class="h-[60px] border-b border-card-border border-solid bg-white hover:bg-[#FEF3DC]/50 pointer-events-auto cursor-pointer transition-colors">
+                            </div> <!-- 12:30 -->
+                            <div
+                                class="h-[60px] border-b border-card-border border-dotted bg-content-bg hover:bg-[#FEF3DC]/50 pointer-events-auto cursor-pointer transition-colors">
+                            </div> <!-- 13:00 -->
+                            <div
+                                class="h-[60px] border-b border-card-border border-solid bg-white hover:bg-[#FEF3DC]/50 pointer-events-auto cursor-pointer transition-colors">
+                            </div> <!-- 13:30 -->
+                            <div
+                                class="h-[60px] border-b border-card-border border-dotted bg-content-bg hover:bg-[#FEF3DC]/50 pointer-events-auto cursor-pointer transition-colors">
+                            </div> <!-- 14:00 -->
+                            <div
+                                class="h-[60px] border-b border-card-border border-solid bg-white hover:bg-[#FEF3DC]/50 pointer-events-auto cursor-pointer transition-colors">
+                            </div> <!-- 14:30 -->
+                            <div
+                                class="h-[60px] border-b border-card-border border-dotted bg-content-bg hover:bg-[#FEF3DC]/50 pointer-events-auto cursor-pointer transition-colors">
+                            </div> <!-- 15:00 -->
+                            <div
+                                class="h-[60px] border-b border-card-border border-solid bg-white hover:bg-[#FEF3DC]/50 pointer-events-auto cursor-pointer transition-colors">
+                            </div> <!-- 15:30 -->
+                            <div
+                                class="h-[60px] border-b border-card-border border-dotted bg-content-bg hover:bg-[#FEF3DC]/50 pointer-events-auto cursor-pointer transition-colors">
+                            </div> <!-- 16:00 -->
+                            <div
+                                class="h-[60px] border-b border-card-border border-solid bg-white hover:bg-[#FEF3DC]/50 pointer-events-auto cursor-pointer transition-colors">
+                            </div> <!-- 16:30 -->
+                            <div
+                                class="h-[60px] border-b border-card-border border-dotted bg-content-bg hover:bg-[#FEF3DC]/50 pointer-events-auto cursor-pointer transition-colors">
+                            </div> <!-- 17:00 -->
+                            <div
+                                class="h-[60px] border-b border-card-border border-solid bg-white hover:bg-[#FEF3DC]/50 pointer-events-auto cursor-pointer transition-colors">
+                            </div> <!-- 17:30 -->
+                            <div
+                                class="h-[60px] border-b border-card-border border-dotted bg-content-bg hover:bg-[#FEF3DC]/50 pointer-events-auto cursor-pointer transition-colors">
+                            </div> <!-- 18:00 -->
+                        </div>
+
+                        <!-- Current Time Line (Assuming it's approx 12:57 PM -> row starts at 08:00 -> 08:30. Let's place it arbitrarily at 12:45 PM) -->
+                        <!-- Base is 08:00=0. 12:45 is 4h45m = 4.75 hours * 120px = 570px -->
+                        <div
+                            class="absolute w-full h-[2px] bg-naiman-amber top-[570px] left-[80px] z-20 current-time-indicator pointer-events-none">
+                            <div
+                                class="absolute -left-1.5 -top-1.5 w-[14px] h-[14px] bg-naiman-amber rounded-full shadow-[0_0_10px_rgba(245,166,35,0.6)]">
+                            </div>
+                            <div
+                                class="absolute -left-[64px] -top-2.5 bg-naiman-amber text-[#0F0F12] text-[11px] font-bold px-1.5 py-0.5 rounded shadow-sm">
+                                12:57 PM</div>
+                        </div>
+
+                        <!-- Booking Columns Container -->
+                        <div
+                            class="flex-1 flex absolute inset-0 left-[80px] pointer-events-none z-10 w-[calc(100%-80px)]">
+                            <!-- Staff 1 Column -->
+                            <div class="flex-1 border-r border-card-border border-dashed relative group">
+                                <!-- Appointment John, 10:00 -> 10:30 (2hrs * 120 = 240px top) -->
+                                <div
+                                    class="absolute top-[240px] left-1.5 right-1.5 h-[60px] bg-naiman-amber-light border-l-[3px] border-naiman-amber rounded-md shadow-sm hover:shadow-md transition-all p-2 flex flex-col cursor-pointer hover:translate-y-[-2px] pointer-events-auto">
+                                    <span class="text-[13px] font-bold text-text-primary leading-tight">John</span>
+                                    <span
+                                        class="text-[11px] text-text-secondary leading-tight truncate mt-0.5">Haircut</span>
+                                    <span
+                                        class="absolute top-2 right-2 w-2 h-2 bg-status-completed rounded-full"></span>
+                                </div>
+
+                                <!-- Appointment Seif, 14:00 -> 15:30 (6hrs * 120 = 720px top, h=180px) -->
+                                <div
+                                    class="absolute top-[720px] left-1.5 right-1.5 h-[180px] bg-naiman-amber-light border-l-[3px] border-naiman-amber rounded-md shadow-sm hover:shadow-md transition-all p-3 flex flex-col cursor-pointer hover:translate-y-[-2px] pointer-events-auto">
+                                    <span class="text-[13px] font-bold text-text-primary leading-tight">Seif</span>
+                                    <span class="text-[12px] text-text-secondary leading-tight mt-1">Nails &middot; QAR
+                                        200</span>
+                                    <div class="w-full flex mt-auto justify-between items-center opacity-70">
+                                        <span class="text-[11px] text-text-secondary"><i data-lucide="clock"
+                                                class="w-3 h-3 inline pb-0.5"></i> 1h 30m</span>
+                                    </div>
+                                    <span
+                                        class="absolute top-3 right-3 w-2 h-2 bg-status-confirmed rounded-full"></span>
+                                </div>
+                            </div>
+
+                            <!-- Staff 2 Column -->
+                            <div class="flex-1 border-r border-card-border border-dashed relative">
+                                <!-- Appointment hamza, 11:30 -> 12:00 (3.5hrs * 120 = 420px top) -->
+                                <div
+                                    class="absolute top-[420px] left-1.5 right-1.5 h-[60px] bg-naiman-amber-light/60 border-l-[3px] border-status-pending rounded-md shadow-sm hover:shadow-md transition-all p-2 flex flex-col cursor-pointer hover:translate-y-[-2px] pointer-events-auto border border-card-border border-l-status-pending">
+                                    <span class="text-[13px] font-bold text-text-primary leading-tight">hamza
+                                        (Walk-in)</span>
+                                    <span class="text-[11px] text-text-secondary leading-tight truncate mt-0.5">Beard
+                                        trim</span>
+                                    <span class="absolute top-2 right-2 w-2 h-2 bg-status-pending rounded-full"></span>
+                                </div>
+
+                                <!-- Appointment Mohab, 15:00 -> 16:30 (7hrs * 120 = 840px top, h=180px) -->
+                                <div
+                                    class="absolute top-[840px] left-1.5 right-1.5 h-[180px] bg-naiman-amber-light border-l-[3px] border-naiman-amber rounded-md shadow-sm hover:shadow-md transition-all p-3 flex flex-col cursor-pointer hover:translate-y-[-2px] pointer-events-auto">
+                                    <span class="text-[13px] font-bold text-text-primary leading-tight">Mohab
+                                        Elghobary</span>
+                                    <span class="text-[12px] text-text-secondary leading-tight mt-1">Head Massage
+                                        &middot; QAR 250</span>
+                                    <div class="w-full flex mt-auto justify-between items-center opacity-70">
+                                        <span class="text-[11px] text-text-secondary"><i data-lucide="clock"
+                                                class="w-3 h-3 inline pb-0.5"></i> 1h 30m</span>
+                                    </div>
+                                    <span
+                                        class="absolute top-3 right-3 w-2 h-2 bg-status-confirmed rounded-full"></span>
+                                </div>
+                            </div>
+
+                            <!-- Staff 3 Column (Unavailable) -->
+                            <div class="flex-1 relative bg-content-bg/50">
+                                <div
+                                    class="absolute inset-x-0 inset-y-0 opacity-[0.03] bg-[linear-gradient(45deg,#000_25%,transparent_25%,transparent_50%,#000_50%,#000_75%,transparent_75%,transparent)] bg-[length:24px_24px]">
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        lucide.createIcons();
+        // Scroll automatically down a bit to show current time roughly in center
+        setTimeout(() => {
+            const scroller = document.querySelector('.grid-scroller');
+            if (scroller) scroller.scrollTop = 350;
+        }, 100);
+    </script>
+</body>
+
+</html>

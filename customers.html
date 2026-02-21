@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customers - Naiman</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'naiman-amber': '#F5A623',
+                        'naiman-amber-dark': '#D4891A',
+                        'naiman-amber-light': '#FEF3DC',
+                        'sidebar-bg': '#0F0F12',
+                        'sidebar-surface': '#1A1A20',
+                        'sidebar-border': '#2A2A35',
+                        'sidebar-text': '#9898A8',
+                        'content-bg': '#F7F7F9',
+                        'card-bg': '#FFFFFF',
+                        'card-border': '#EBEBF0',
+                        'text-primary': '#0F0F12',
+                        'text-secondary': '#6B6B7A',
+                        'text-tertiary': '#A0A0AE',
+                        'bg-completed': '#EFF6FF',
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'], }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F7F7F9;
+            color: #0F0F12;
+        }
+
+        * {
+            transition: all 0.15s ease;
+        }
+
+        .card {
+            background-color: #FFFFFF;
+            border: 1px solid #EBEBF0;
+            border-radius: 14px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 4px 16px rgba(0, 0, 0, 0.04);
+        }
+
+        .nav-item {
+            color: #9898A8;
+            border-left: 3px solid transparent;
+        }
+
+        .nav-item:hover {
+            background-color: #1A1A20;
+            color: #FFFFFF;
+            border-left-color: #F5A623;
+            padding-left: 20px;
+        }
+
+        .nav-item.active {
+            background-color: #1A1A20;
+            color: #F5A623;
+            border-left-color: #F5A623;
+        }
+
+        .nav-item.active i {
+            color: #F5A623;
+        }
+
+        .btn-primary {
+            background-color: #F5A623;
+            color: #0F0F12;
+            border-radius: 10px;
+            font-weight: 500;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .customer-row {
+            border-bottom: 1px solid #EBEBF0;
+            background-color: #FFFFFF;
+        }
+
+        .customer-row:last-child {
+            border-bottom: none;
+        }
+
+        .customer-row:hover {
+            background-color: #FEFAF4;
+        }
+
+        .quick-action-btn:hover {
+            background-color: #F7F7F9;
+            color: #0F0F12;
+        }
+    </style>
+</head>
+
+<body class="flex h-screen overflow-hidden">
+
+    <!-- Sidebar -->
+    <aside class="w-[220px] bg-sidebar-bg flex flex-col shrink-0 relative overflow-hidden h-full z-20">
+        <div class="h-1 w-full bg-naiman-amber absolute top-0 left-0"></div>
+        <div class="px-6 py-6 mt-1 flex items-center gap-3">
+            <div class="flex items-center justify-center w-8 h-8 rounded bg-sidebar-surface">
+                <span class="text-naiman-amber font-bold text-xl">N</span>
+            </div>
+            <span class="text-white font-semibold tracking-wide text-[16px]">Naiman</span>
+        </div>
+        <nav class="flex-1 mt-4 flex flex-col gap-1 px-3">
+            <a href="dashboard.html"
+                class="nav-item flex items-center gap-3 px-[12px] py-2.5 rounded-lg text-[13px] font-medium group">
+                <i data-lucide="layout-dashboard"
+                    class="w-[18px] h-[18px] text-sidebar-text group-hover:text-white transition-colors"></i> Dashboard
+            </a>
+            <a href="bookings.html"
+                class="nav-item flex items-center gap-3 px-[12px] py-2.5 rounded-lg text-[13px] font-medium group">
+                <i data-lucide="calendar"
+                    class="w-[18px] h-[18px] text-sidebar-text group-hover:text-white transition-colors"></i> Bookings
+            </a>
+            <a href="customers.html"
+                class="nav-item active flex items-center gap-3 px-[12px] py-2.5 rounded-lg text-[13px] font-medium group">
+                <i data-lucide="users" class="w-[18px] h-[18px]"></i> Customers
+            </a>
+            <a href="services.html"
+                class="nav-item flex items-center gap-3 px-[12px] py-2.5 rounded-lg text-[13px] font-medium group">
+                <i data-lucide="scissors"
+                    class="w-[18px] h-[18px] text-sidebar-text group-hover:text-white transition-colors"></i> Manage
+            </a>
+            <a href="reports.html"
+                class="nav-item flex items-center gap-3 px-[12px] py-2.5 rounded-lg text-[13px] font-medium group">
+                <i data-lucide="bar-chart-2"
+                    class="w-[18px] h-[18px] text-sidebar-text group-hover:text-white transition-colors"></i> Reports
+            </a>
+        </nav>
+        <div class="p-4 border-t border-sidebar-border mt-auto">
+            <div class="flex items-center gap-3">
+                <img src="https://ui-avatars.com/api/?name=7ayak&background=F5A623&color=fff"
+                    class="w-9 h-9 rounded-full object-cover" />
+                <div class="flex flex-col">
+                    <span class="text-white text-[13px] font-medium">7ayak</span>
+                    <span class="text-sidebar-text text-[11px]">Salon Owner</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col h-full bg-content-bg relative z-10 overflow-y-auto">
+        <header
+            class="h-[56px] bg-white border-b border-card-border flex items-center justify-between px-[28px] shrink-0 sticky top-0 z-20 w-full shadow-sm">
+            <h1 class="text-[20px] font-bold text-text-primary">Customers</h1>
+            <div class="flex items-center gap-5">
+                <button class="text-text-tertiary hover:text-text-primary transition-colors"><i data-lucide="search"
+                        class="w-[20px] h-[20px]"></i></button>
+                <button class="text-text-tertiary hover:text-text-primary relative transition-colors">
+                    <i data-lucide="bell" class="w-[20px] h-[20px]"></i>
+                    <span
+                        class="absolute top-0 right-0 w-2 h-2 bg-naiman-amber rounded-full border-2 border-white"></span>
+                </button>
+                <div class="h-6 w-[1px] bg-card-border mx-1"></div>
+                <img src="https://ui-avatars.com/api/?name=7ayak&background=F5A623&color=fff"
+                    class="w-8 h-8 rounded-full border border-card-border cursor-pointer hover:ring-2 ring-naiman-amber ring-offset-2 transition-all" />
+            </div>
+        </header>
+
+        <div class="p-[28px] max-w-5xl mx-auto w-full flex-1">
+
+            <!-- Top header -->
+            <div class="flex justify-between items-end mb-8">
+                <div>
+                    <div class="flex items-center gap-3 mb-2">
+                        <h1 class="text-[32px] font-bold text-text-primary tracking-tight leading-none">Customers</h1>
+                        <span
+                            class="bg-card-border/70 text-text-secondary px-3 py-1 rounded-full text-[13px] font-medium">7
+                            total</span>
+                    </div>
+                    <p class="text-text-secondary text-[14px]">Manage your clients, track visits, and view history.</p>
+                </div>
+                <button class="btn-primary h-[40px] px-5 gap-2"><i data-lucide="plus" class="w-[18px] h-[18px]"></i> Add
+                    Customer</button>
+            </div>
+
+            <!-- Controls Row -->
+            <div class="flex gap-4 mb-6">
+                <div class="relative flex-1">
+                    <i data-lucide="search"
+                        class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-text-tertiary"></i>
+                    <input type="text" placeholder="Search by name, phone, or email..."
+                        class="w-full h-[46px] pl-11 pr-4 bg-white border border-card-border rounded-xl text-[14px] text-text-primary focus:outline-none focus:border-naiman-amber focus:ring-1 focus:ring-naiman-amber shadow-sm transition-all placeholder:text-text-tertiary" />
+                </div>
+                <div class="relative w-[180px]">
+                    <select
+                        class="w-full h-[46px] px-4 pr-10 bg-white border border-card-border rounded-xl text-[14px] text-text-primary appearance-none focus:outline-none focus:border-naiman-amber focus:ring-1 focus:ring-naiman-amber shadow-sm font-medium cursor-pointer">
+                        <option>Sort by: A-Z</option>
+                        <option>Sort by: Recent</option>
+                        <option>Sort by: Spending</option>
+                    </select>
+                    <i data-lucide="chevron-down"
+                        class="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-text-tertiary pointer-events-none"></i>
+                </div>
+            </div>
+
+            <!-- Customer List -->
+            <div class="card overflow-hidden">
+
+                <!-- Section: A -->
+                <div class="bg-content-bg/50 px-6 py-2 border-b border-card-border flex items-center">
+                    <span
+                        class="text-[18px] font-bold text-text-primary inline-block relative border-b-2 border-naiman-amber pb-0.5">A</span>
+                </div>
+
+                <div class="customer-row group p-4 px-6 flex items-center justify-between cursor-pointer">
+                    <div class="flex items-center gap-4 w-[280px]">
+                        <div
+                            class="w-12 h-12 rounded-full bg-naiman-amber text-[#0F0F12] flex items-center justify-center font-bold text-[16px] shrink-0">
+                            AH</div>
+                        <div>
+                            <p class="font-bold text-[15px] text-text-primary mb-0.5">Ahmed</p>
+                            <p class="text-[13px] text-text-secondary flex items-center gap-1.5"><i data-lucide="phone"
+                                    class="w-3.5 h-3.5"></i> +974 5512 8092</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-6 flex-1 justify-end mr-6">
+                        <div class="flex flex-col items-end">
+                            <span class="text-[13px] font-medium text-text-primary">QAR 1,250</span>
+                            <span class="text-[12px] text-text-tertiary">Total spent</span>
+                        </div>
+                        <div class="w-[1px] h-8 bg-card-border"></div>
+                        <div class="flex flex-col items-end">
+                            <span class="text-[13px] font-medium text-text-primary">4 visits</span>
+                            <span class="text-[12px] text-text-tertiary">All time</span>
+                        </div>
+                        <div class="w-[1px] h-8 bg-card-border"></div>
+                        <div
+                            class="bg-bg-completed text-[#2563EB] px-3 py-1.5 rounded-full text-[12px] font-medium flex items-center gap-1.5">
+                            <i data-lucide="calendar-check" class="w-3.5 h-3.5"></i> Last visit: Feb 4
+                        </div>
+                    </div>
+
+                    <div class="flex items-center w-[120px] justify-end relative">
+                        <div class="transition-opacity opacity-100 group-hover:opacity-0 absolute right-0">
+                            <i data-lucide="chevron-right" class="w-5 h-5 text-text-tertiary"></i>
+                        </div>
+                        <!-- Quick actions, hidden by default -->
+                        <div class="flex gap-1 transition-opacity opacity-0 group-hover:opacity-100 absolute right-0">
+                            <button
+                                class="quick-action-btn w-9 h-9 rounded-md flex items-center justify-center text-text-secondary transition-colors"
+                                title="Call"><i data-lucide="phone" class="w-4 h-4"></i></button>
+                            <button
+                                class="quick-action-btn w-9 h-9 rounded-md flex items-center justify-center text-text-secondary transition-colors"
+                                title="Book"><i data-lucide="calendar-plus" class="w-4 h-4"></i></button>
+                            <button
+                                class="quick-action-btn w-9 h-9 rounded-md flex items-center justify-center text-text-secondary transition-colors"
+                                title="Profile"><i data-lucide="user" class="w-4 h-4"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="customer-row group p-4 px-6 flex items-center justify-between cursor-pointer">
+                    <div class="flex items-center gap-4 w-[280px]">
+                        <div
+                            class="w-12 h-12 rounded-full bg-naiman-amber text-[#0F0F12] flex items-center justify-center font-bold text-[16px] shrink-0">
+                            AL</div>
+                        <div>
+                            <p class="font-bold text-[15px] text-text-primary mb-0.5">ali</p>
+                            <p class="text-[13px] text-text-secondary flex items-center gap-1.5"><i data-lucide="phone"
+                                    class="w-3.5 h-3.5"></i> +974 6690 1234</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-6 flex-1 justify-end mr-6">
+                        <div class="flex flex-col items-end">
+                            <span class="text-[13px] font-medium text-text-primary">QAR 300</span>
+                            <span class="text-[12px] text-text-tertiary">Total spent</span>
+                        </div>
+                        <div class="w-[1px] h-8 bg-card-border"></div>
+                        <div class="flex flex-col items-end">
+                            <span class="text-[13px] font-medium text-text-primary">1 visit</span>
+                            <span class="text-[12px] text-text-tertiary">All time</span>
+                        </div>
+                        <div class="w-[1px] h-8 bg-card-border"></div>
+                        <div
+                            class="bg-bg-completed text-[#2563EB] px-3 py-1.5 rounded-full text-[12px] font-medium flex items-center gap-1.5 opacity-60">
+                            <i data-lucide="calendar-check" class="w-3.5 h-3.5"></i> Last visit: Jan 12
+                        </div>
+                    </div>
+
+                    <div class="flex items-center w-[120px] justify-end relative">
+                        <div class="transition-opacity opacity-100 group-hover:opacity-0 absolute right-0"><i
+                                data-lucide="chevron-right" class="w-5 h-5 text-text-tertiary"></i></div>
+                        <div class="flex gap-1 transition-opacity opacity-0 group-hover:opacity-100 absolute right-0">
+                            <button
+                                class="quick-action-btn w-9 h-9 rounded-md flex items-center justify-center text-text-secondary"
+                                title="Call"><i data-lucide="phone" class="w-4 h-4"></i></button>
+                            <button
+                                class="quick-action-btn w-9 h-9 rounded-md flex items-center justify-center text-text-secondary"
+                                title="Book"><i data-lucide="calendar-plus" class="w-4 h-4"></i></button>
+                            <button
+                                class="quick-action-btn w-9 h-9 rounded-md flex items-center justify-center text-text-secondary"
+                                title="Profile"><i data-lucide="user" class="w-4 h-4"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="customer-row group p-4 px-6 flex items-center justify-between cursor-pointer border-b border-card-border">
+                    <div class="flex items-center gap-4 w-[280px]">
+                        <div
+                            class="w-12 h-12 rounded-full bg-naiman-amber text-[#0F0F12] flex items-center justify-center font-bold text-[16px] shrink-0">
+                            AN</div>
+                        <div>
+                            <p class="font-bold text-[15px] text-text-primary mb-0.5">anwar</p>
+                            <p class="text-[13px] text-text-secondary flex items-center gap-1.5"><i data-lucide="phone"
+                                    class="w-3.5 h-3.5"></i> +974 5588 4321</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-6 flex-1 justify-end mr-6">
+                        <div class="flex flex-col items-end">
+                            <span class="text-[13px] font-medium text-text-primary">QAR 2,100</span>
+                            <span class="text-[12px] text-text-tertiary">Total spent</span>
+                        </div>
+                        <div class="w-[1px] h-8 bg-card-border"></div>
+                        <div class="flex flex-col items-end">
+                            <span class="text-[13px] font-medium text-text-primary">8 visits</span>
+                            <span class="text-[12px] text-text-tertiary">All time</span>
+                        </div>
+                        <div class="w-[1px] h-8 bg-card-border"></div>
+                        <div
+                            class="bg-bg-completed text-[#2563EB] px-3 py-1.5 rounded-full text-[12px] font-medium flex items-center gap-1.5">
+                            <i data-lucide="calendar-check" class="w-3.5 h-3.5"></i> Last visit: Feb 16
+                        </div>
+                    </div>
+
+                    <div class="flex items-center w-[120px] justify-end relative">
+                        <div class="transition-opacity opacity-100 group-hover:opacity-0 absolute right-0"><i
+                                data-lucide="chevron-right" class="w-5 h-5 text-text-tertiary"></i></div>
+                        <div class="flex gap-1 transition-opacity opacity-0 group-hover:opacity-100 absolute right-0">
+                            <button
+                                class="quick-action-btn w-9 h-9 rounded-md flex items-center justify-center text-text-secondary"
+                                title="Call"><i data-lucide="phone" class="w-4 h-4"></i></button>
+                            <button
+                                class="quick-action-btn w-9 h-9 rounded-md flex items-center justify-center text-text-secondary"
+                                title="Book"><i data-lucide="calendar-plus" class="w-4 h-4"></i></button>
+                            <button
+                                class="quick-action-btn w-9 h-9 rounded-md flex items-center justify-center text-text-secondary"
+                                title="Profile"><i data-lucide="user" class="w-4 h-4"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section: H -->
+                <div class="bg-content-bg/50 px-6 py-2 border-b border-card-border flex items-center">
+                    <span
+                        class="text-[18px] font-bold text-text-primary inline-block relative border-b-2 border-naiman-amber pb-0.5">H</span>
+                </div>
+
+                <div
+                    class="customer-row group p-4 px-6 flex items-center justify-between cursor-pointer border-b border-card-border">
+                    <div class="flex items-center gap-4 w-[280px]">
+                        <div
+                            class="w-12 h-12 rounded-full bg-naiman-amber text-[#0F0F12] flex items-center justify-center font-bold text-[16px] shrink-0">
+                            HA</div>
+                        <div>
+                            <p class="font-bold text-[15px] text-text-primary mb-0.5">hamza</p>
+                            <p class="text-[13px] text-text-secondary flex items-center gap-1.5"><i data-lucide="phone"
+                                    class="w-3.5 h-3.5"></i> +974 3345 6789</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-6 flex-1 justify-end mr-6">
+                        <div class="flex flex-col items-end">
+                            <span class="text-[13px] font-medium text-text-primary">QAR 450</span>
+                            <span class="text-[12px] text-text-tertiary">Total spent</span>
+                        </div>
+                        <div class="w-[1px] h-8 bg-card-border"></div>
+                        <div class="flex flex-col items-end">
+                            <span class="text-[13px] font-medium text-text-primary">2 visits</span>
+                            <span class="text-[12px] text-text-tertiary">All time</span>
+                        </div>
+                        <div class="w-[1px] h-8 bg-card-border"></div>
+                        <div
+                            class="bg-[#FEF3DC] text-[#D4891A] px-3 py-1.5 rounded-full text-[12px] font-medium flex items-center gap-1.5">
+                            <i data-lucide="calendar-clock" class="w-3.5 h-3.5"></i> Last visit: Today
+                        </div>
+                    </div>
+
+                    <div class="flex items-center w-[120px] justify-end relative">
+                        <div class="transition-opacity opacity-100 group-hover:opacity-0 absolute right-0"><i
+                                data-lucide="chevron-right" class="w-5 h-5 text-text-tertiary"></i></div>
+                        <div class="flex gap-1 transition-opacity opacity-0 group-hover:opacity-100 absolute right-0">
+                            <button
+                                class="quick-action-btn w-9 h-9 rounded-md flex items-center justify-center text-text-secondary"
+                                title="Call"><i data-lucide="phone" class="w-4 h-4"></i></button>
+                            <button
+                                class="quick-action-btn w-9 h-9 rounded-md flex items-center justify-center text-text-secondary"
+                                title="Book"><i data-lucide="calendar-plus" class="w-4 h-4"></i></button>
+                            <button
+                                class="quick-action-btn w-9 h-9 rounded-md flex items-center justify-center text-text-secondary"
+                                title="Profile"><i data-lucide="user" class="w-4 h-4"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section: J -->
+                <div class="bg-content-bg/50 px-6 py-2 border-b border-card-border flex items-center">
+                    <span
+                        class="text-[18px] font-bold text-text-primary inline-block relative border-b-2 border-naiman-amber pb-0.5">J</span>
+                </div>
+
+                <div
+                    class="customer-row group p-4 px-6 flex items-center justify-between cursor-pointer border-b border-card-border">
+                    <div class="flex items-center gap-4 w-[280px]">
+                        <img src="https://ui-avatars.com/api/?name=John&background=1A1A20&color=fff"
+                            class="w-12 h-12 rounded-full ring-2 ring-white" />
+                        <div>
+                            <p class="font-bold text-[15px] text-text-primary mb-0.5">John</p>
+                            <p class="text-[13px] text-text-secondary flex items-center gap-1.5"><i data-lucide="phone"
+                                    class="w-3.5 h-3.5"></i> +974 7789 0123</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-6 flex-1 justify-end mr-6">
+                        <div class="flex flex-col items-end">
+                            <span class="text-[13px] font-medium text-text-primary">QAR 180</span>
+                            <span class="text-[12px] text-text-tertiary">Total spent</span>
+                        </div>
+                        <div class="w-[1px] h-8 bg-card-border"></div>
+                        <div class="flex flex-col items-end">
+                            <span class="text-[13px] font-medium text-text-primary">1 visit</span>
+                            <span class="text-[12px] text-text-tertiary">All time</span>
+                        </div>
+                        <div class="w-[1px] h-8 bg-card-border"></div>
+                        <div
+                            class="bg-[#EFF6FF] text-[#2563EB] px-3 py-1.5 rounded-full text-[12px] font-medium flex items-center gap-1.5 bg-opacity-80">
+                            <i data-lucide="calendar-check" class="w-3.5 h-3.5"></i> Last visit: Feb 19
+                        </div>
+                    </div>
+
+                    <div class="flex items-center w-[120px] justify-end relative">
+                        <div class="transition-opacity opacity-100 group-hover:opacity-0 absolute right-0"><i
+                                data-lucide="chevron-right" class="w-5 h-5 text-text-tertiary"></i></div>
+                        <div class="flex gap-1 transition-opacity opacity-0 group-hover:opacity-100 absolute right-0">
+                            <button
+                                class="quick-action-btn w-9 h-9 rounded-md flex items-center justify-center text-text-secondary"
+                                title="Call"><i data-lucide="phone" class="w-4 h-4"></i></button>
+                            <button
+                                class="quick-action-btn w-9 h-9 rounded-md flex items-center justify-center text-text-secondary"
+                                title="Book"><i data-lucide="calendar-plus" class="w-4 h-4"></i></button>
+                            <button
+                                class="quick-action-btn w-9 h-9 rounded-md flex items-center justify-center text-text-secondary"
+                                title="Profile"><i data-lucide="user" class="w-4 h-4"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section: M -->
+                <div class="bg-content-bg/50 px-6 py-2 border-b border-card-border flex items-center">
+                    <span
+                        class="text-[18px] font-bold text-text-primary inline-block relative border-b-2 border-naiman-amber pb-0.5">M</span>
+                </div>
+
+                <div
+                    class="customer-row group p-4 px-6 flex items-center justify-between cursor-pointer border-b border-card-border">
+                    <div class="flex items-center gap-4 w-[280px]">
+                        <div
+                            class="w-12 h-12 rounded-full bg-naiman-amber text-[#0F0F12] flex items-center justify-center font-bold text-[16px] shrink-0">
+                            ME</div>
+                        <div>
+                            <p class="font-bold text-[15px] text-text-primary mb-0.5">Mohab Elghobary</p>
+                            <p class="text-[13px] text-text-secondary flex items-center gap-1.5"><i data-lucide="phone"
+                                    class="w-3.5 h-3.5"></i> +974 5500 1122</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-6 flex-1 justify-end mr-6">
+                        <div class="flex flex-col items-end">
+                            <span class="text-[13px] font-medium text-text-primary">QAR 850</span>
+                            <span class="text-[12px] text-text-tertiary">Total spent</span>
+                        </div>
+                        <div class="w-[1px] h-8 bg-card-border"></div>
+                        <div class="flex flex-col items-end">
+                            <span class="text-[13px] font-medium text-text-primary">3 visits</span>
+                            <span class="text-[12px] text-text-tertiary">All time</span>
+                        </div>
+                        <div class="w-[1px] h-8 bg-card-border"></div>
+                        <div
+                            class="bg-bg-completed text-[#2563EB] px-3 py-1.5 rounded-full text-[12px] font-medium flex items-center gap-1.5">
+                            <i data-lucide="calendar-check" class="w-3.5 h-3.5"></i> Last visit: Feb 14
+                        </div>
+                    </div>
+                    <div class="flex items-center w-[120px] justify-end relative">
+                        <div class="transition-opacity opacity-100 group-hover:opacity-0 absolute right-0"><i
+                                data-lucide="chevron-right" class="w-5 h-5 text-text-tertiary"></i></div>
+                        <div class="flex gap-1 transition-opacity opacity-0 group-hover:opacity-100 absolute right-0">
+                            <button
+                                class="quick-action-btn w-9 h-9 rounded-md flex items-center justify-center text-text-secondary"
+                                title="Call"><i data-lucide="phone" class="w-4 h-4"></i></button>
+                            <button
+                                class="quick-action-btn w-9 h-9 rounded-md flex items-center justify-center text-text-secondary"
+                                title="Book"><i data-lucide="calendar-plus" class="w-4 h-4"></i></button>
+                            <button
+                                class="quick-action-btn w-9 h-9 rounded-md flex items-center justify-center text-text-secondary"
+                                title="Profile"><i data-lucide="user" class="w-4 h-4"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="mt-6 flex justify-center pb-12">
+                <button
+                    class="text-[13px] font-medium text-text-secondary hover:text-text-primary px-4 py-2 border border-card-border bg-white rounded-lg shadow-sm hover:shadow-md transition-all">Load
+                    more clients</button>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
